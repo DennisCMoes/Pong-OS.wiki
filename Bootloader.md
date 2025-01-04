@@ -14,3 +14,7 @@ Our bootloader has the following responsibilities:
 ## Layout
 
 The bootloader is a very compact program which is limited to **512 bytes**. To tell the system that this part is bootable, the final two bytes of the bootloader contains the signature `0xAA55`, which the BIOS interprets as a boot sector.
+
+## Global Descriptor Table (GDT)
+
+The **Global Descriptor Table (GDT)** is defined during the bootloader stage 0. The GDT is a data structure which is most commonly found in x86 systems that describes about memory segments and their properties. Each entry in this table is **8-bytes** that specifies the base address, size, and access permissions for a memory segment.
